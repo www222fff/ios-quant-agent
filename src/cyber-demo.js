@@ -10,7 +10,7 @@ const { preloadImageToIosPasteboard, triggerHardwarePaste } = require('./ios-pas
 const TURBOTAP_BIN = process.env.TURBOTAP_BIN || 'turbotap';
 const TARGET_NOTE_APP = process.env.TARGET_APP_BUNDLE_ID || 'com.atebits.Tweetie2';
 const WDA_RUNNER_BUNDLE_ID = process.env.WDA_RUNNER_BUNDLE_ID || 'com.facebook.WebDriverAgentRunner.xctrunner';
-const AUTHOR_HANDLE = process.env.AUTHOR_HANDLE || '@crossover0214';
+const AUTHOR_HANDLE = process.env.AUTHOR_HANDLE || '@BlockInsight214';
 const PORT = Number(process.env.CYBER_DEMO_PORT || 18899);
 
 const CARD_RENDERER_BIN = path.join(__dirname, '..', 'bin', 'render-analyst-card');

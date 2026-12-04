@@ -1,6 +1,15 @@
 # ⚡ `ios-quant-agent` — Zero-Cable Mac-to-iPhone Quant Research Pipeline
 
-![B200 Cluster Unit Economics Card](assets/b200-chart-preview.png)
+<p align="center">
+  <a href="assets/demo.mp4">
+    <img src="assets/demo-preview.gif" alt="Live Demo — Wireless Mac-to-iPhone Quant Pipeline" width="360" />
+  </a>
+</p>
+<p align="center">
+  🎬 <b>Live Hardware Shoot:</b> <a href="assets/demo.mp4">Watch HD MP4 (5.9 MB)</a> · <a href="assets/demo.mov">Download Original MOV (21 MB)</a>
+</p>
+
+![Zero-Cable Mac-to-iPhone Agent Runtime Architecture](assets/architecture-banner.png)
 
 An end-to-end wireless workflow that orchestrates a **physical iPhone over local Wi-Fi 6** (`<8ms RTT`, zero USB cables) from a single MacBook terminal command:
 
@@ -52,21 +61,30 @@ An end-to-end wireless workflow that orchestrates a **physical iPhone over local
 
 ## 🚀 Quickstart
 
-### 1. Prerequisites
-- macOS with Xcode / Swift toolchain installed (`swiftc --version`)
-- Node.js `>= 18`
-- A physical iPhone running patched `WebDriverAgent` over local Wi-Fi and [`turbotap`](https://github.com/Maxteabag/turbotap) installed
+### 1. Install `turbotap` & Deploy Patched `WebDriverAgent` to iPhone
+This project uses [**`turbotap`**](https://github.com/Maxteabag/turbotap) as the underlying Rust iOS runtime and `wda-turbo` (patched `WebDriverAgent`) on the physical iPhone:
 
-### 2. Render a Standalone Institutional Chart Card
 ```bash
-npm run render:sample
-# Outputs: assets/b200-chart-preview.png
+# 1) Install the turbotap Rust CLI & daemon from source
+cargo install --force --git https://github.com/Maxteabag/turbotap.git
+
+# 2) Patch, sign, and deploy wda-turbo (WebDriverAgent) to your physical iPhone
+turbotap deploy
+
+# 3) Verify wireless Wi-Fi link & iPhone readiness
+turbotap preflight --require-ready
 ```
 
-Or compile the native Swift binary for `<50ms` execution:
+*(Also requires macOS with Xcode / Swift toolchain `swiftc --version` and Node.js `>= 18`.)*
+
+### 2. Clone & Render a Standalone Institutional Chart Card
 ```bash
+git clone https://github.com/www222fff/ios-quant-agent.git
+cd ios-quant-agent
+
+# Compile the native Swift CoreGraphics chart renderer (<50ms execution)
 mkdir -p bin && npm run build:renderer
-./bin/render-analyst-card examples/b200-spec.json assets/b200-chart-preview.png
+./bin/render-analyst-card examples/b200-spec.json /tmp/b200-card.png
 ```
 
 ### 3. Run the Wireless Mac-to-iPhone Pipeline
@@ -85,7 +103,10 @@ WDA_URL="http://<IPHONE_LAN_IP>:8100" npm run demo
 ```text
 ios-quant-agent/
 ├── assets/
-│   └── b200-chart-preview.png     # Sample 1200x675 chart output
+│   ├── architecture-banner.png    # System architecture & WDA-Turbo benchmark card
+│   ├── demo-preview.gif           # Inline auto-playing hardware shoot preview
+│   ├── demo.mp4                   # HD H.264 hardware shoot video
+│   └── demo.mov                   # Original lossless hardware shoot video
 ├── examples/
 │   └── b200-spec.json             # Declarative JSON spec for B200 cluster analysis
 ├── src/
@@ -99,4 +120,4 @@ ios-quant-agent/
 
 ## 📄 License
 
-MIT © [BlockInsight](https://x.com/crossover0214)
+MIT © [@BlockInsight214](https://x.com/BlockInsight214)
