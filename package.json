@@ -1,0 +1,26 @@
+{
+  "name": "ios-quant-agent",
+  "version": "1.0.0",
+  "description": "Zero-cable Mac-to-iPhone autonomous quant research & publishing pipeline powered by turbotap, patched WebDriverAgent (XCUITest), Swift CoreGraphics, and iOS Pasteboard + HID injection.",
+  "main": "src/cyber-demo.js",
+  "bin": {
+    "ios-quant-agent": "./src/cyber-demo.js"
+  },
+  "scripts": {
+    "build:renderer": "swiftc -O src/render-analyst-card.swift -o bin/render-analyst-card",
+    "demo": "node src/cyber-demo.js",
+    "demo:dry": "node src/cyber-demo.js --dry-run",
+    "render:sample": "swift src/render-analyst-card.swift examples/b200-spec.json assets/b200-chart-preview.png"
+  },
+  "keywords": [
+    "ios-agent",
+    "webdriveragent",
+    "xcuitest",
+    "turbotap",
+    "coregraphics",
+    "autonomous-agent",
+    "quant"
+  ],
+  "author": "BlockInsight",
+  "license": "MIT"
+}

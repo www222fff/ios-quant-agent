@@ -1,0 +1,16 @@
+{
+  "category": "AI INFRA & UNIT ECONOMICS",
+  "authorLine": "BLOCKINSIGHT RESEARCH  ·  @crossover0214",
+  "title": "B200 NVL72 Cluster: Spec Sheet vs. Realized Token Yield",
+  "metricLabel": "EFFECTIVE GPU DUTY CYCLE",
+  "metricValue": "41.8%",
+  "metricDelta": "Bottleneck: HBM3e & AllReduce",
+  "accentTheme": "cyan",
+  "bars": [
+    { "label": "Peak FP8 Spec Sheet", "value": 100, "display": "100%" },
+    { "label": "KV-Cache Memory Bound", "value": 68, "display": "68%" },
+    { "label": "Cross-Rack NVLink", "value": 53, "display": "53%" },
+    { "label": "Net Billable Token Yield", "value": 42, "display": "41.8%" }
+  ],
+  "takeaway": "Buying raw FLOPs is easy. Keeping 32k GPUs fed without stalling on KV-cache transfers is where margins are won."
+}
